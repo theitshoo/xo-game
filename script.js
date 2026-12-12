@@ -145,3 +145,73 @@ function finishRound() {
   state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
   announce(`Player ${state.currentPlayer}'s turn.`);
 }
+
+function handleCellClick(event) {
+  const cell = event.currentTarget;
+  const cellIndex = Number(cell.dataset.cell);
+
+  if (!Number.isInteger(cellIndex) || cellIndex < 0 || cellIndex > 8) return;
+  if (!state.isPlaying || state.board[cellIndex] !== null) return;
+
+  state.board[cellIndex] = state.currentPlayer;
+  finishRound();
+  render();
+}
+
+function startNewRound() {
+  state.board = Array(9).fill(null);
+  state.currentPlayer = 'X';
+  state.winner = null;
+  state.winningCombination = null;
+  state.isDraw = false;
+  state.isPlaying = true;
+  state.roundNumber += 1;
+  render();
+  announce(`Round ${state.roundNumber} started. Player X goes first.`);
+}
+
+function resetScores() {
+  state.scores = { X: 0, O: 0, draws: 0 };
+  state.board = Array(9).fill(null);
+  state.currentPlayer = 'X';
+  state.winner = null;
+  state.winningCombination = null;
+  state.isDraw = false;
+  state.isPlaying = true;
+  state.roundNumber = 1;
+  render();
+  announce('Scores reset. A new game has started. Player X goes first.');
+}
+
+function handleBoardKeydown(event) {
+  const arrowKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+  if (!arrowKeys.includes(event.key)) return;
+
+  const activeCell = event.target.closest('[data-cell]');
+  if (!activeCell) return;
+
+  event.preventDefault();
+  const currentIndex = Number(activeCell.dataset.cell);
+  const row = Math.floor(currentIndex / 3);
+  const column = currentIndex % 3;
+  let nextRow = row;
+  let nextColumn = column;
+
+  if (event.key === 'ArrowUp') nextRow = (row + 2) % 3;
+  if (event.key === 'ArrowDown') nextRow = (row + 1) % 3;
+  if (event.key === 'ArrowLeft') nextColumn = (column + 2) % 3;
+  if (event.key === 'ArrowRight') nextColumn = (column + 1) % 3;
+
+  const nextIndex = nextRow * 3 + nextColumn;
+  elements.cells[nextIndex].focus();
+}
+
+function initializeGame() {
+  elements.cells.forEach((cell) => cell.addEventListener('click', handleCellClick));
+  elements.board.addEventListener('keydown', handleBoardKeydown);
+  elements.newRoundButton.addEventListener('click', startNewRound);
+  elements.resetScoresButton.addEventListener('click', resetScores);
+  render();
+}
+
+initializeGame();

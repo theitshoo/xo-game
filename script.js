@@ -206,3 +206,12 @@ function handleBoardKeydown(event) {
   elements.cells[nextIndex].focus();
 }
 
+function initializeGame() {
+  elements.cells.forEach((cell) => cell.addEventListener('click', handleCellClick));
+  elements.board.addEventListener('keydown', handleBoardKeydown);
+  elements.newRoundButton.addEventListener('click', startNewRound);
+  elements.resetScoresButton.addEventListener('click', resetScores);
+  render();
+}
+
+initializeGame();

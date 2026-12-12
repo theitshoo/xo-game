@@ -10,3 +10,24 @@ const WINNING_COMBINATIONS = [
   [0, 4, 8],
   [2, 4, 6],
 ];
+
+const elements = {
+  board: document.querySelector('#game-board'),
+  cells: [...document.querySelectorAll('[data-cell]')],
+  turnBanner: document.querySelector('#turn-banner'),
+  turnAvatar: document.querySelector('#turn-avatar'),
+  turnLabel: document.querySelector('#turn-label'),
+  statusText: document.querySelector('#status-text'),
+  turnNext: document.querySelector('#turn-next'),
+  nextPlayer: document.querySelector('#next-player'),
+  roundLabel: document.querySelector('#round-label'),
+  newRoundButton: document.querySelector('#new-round-button'),
+  newRoundLabel: document.querySelector('#new-round-label'),
+  resetScoresButton: document.querySelector('#reset-scores-button'),
+  scoreX: document.querySelector('#score-x'),
+  scoreO: document.querySelector('#score-o'),
+  scoreDraws: document.querySelector('#score-draws'),
+  roundsPlayed: document.querySelector('#rounds-played'),
+  announcer: document.querySelector('#sr-announcer'),
+};
+

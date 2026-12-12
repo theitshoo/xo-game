@@ -31,3 +31,24 @@ const elements = {
   announcer: document.querySelector('#sr-announcer'),
 };
 
+const state = {
+  board: Array(9).fill(null),
+  currentPlayer: 'X',
+  winner: null,
+  winningCombination: null,
+  isDraw: false,
+  isPlaying: true,
+  roundNumber: 1,
+  scores: {
+    X: 0,
+    O: 0,
+    draws: 0,
+  },
+};
+
+function findWinningCombination() {
+  return WINNING_COMBINATIONS.find(([first, second, third]) => {
+    const mark = state.board[first];
+    return mark && mark === state.board[second] && mark === state.board[third];
+  }) ?? null;
+}

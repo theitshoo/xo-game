@@ -59,3 +59,10 @@ function announce(message) {
     elements.announcer.textContent = message;
   });
 }
+function renderBoard() {
+  elements.cells.forEach((cell, index) => {
+    const mark = state.board[index];
+    const row = Math.floor(index / 3) + 1;
+    const column = (index % 3) + 1;
+
+    

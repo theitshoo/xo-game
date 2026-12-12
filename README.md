@@ -32,7 +32,5 @@ xo-game/
 ├── index.html
 ├── style.css
 ├── script.js
-├── README.md
-├── 03-xo-game.md
-└── GIT-COMMIT-PLAN.md
+└── README.md
 ```

@@ -242,3 +242,63 @@ button {
   font-weight: 600;
 }
 
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 22px;
+}
+
+.game-panel,
+.side-card {
+  border: 1px solid rgba(233, 234, 243, 0.92);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.game-panel {
+  overflow: hidden;
+}
+
+.game-panel__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.round-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #676c81;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.round-pill__dot {
+  width: 5px;
+  height: 5px;
+}
+
+.game-mode-label {
+  color: #a0a3b4;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.45px;
+}
+
+.game-mode-label span {
+  margin-left: 4px;
+  color: #b2aafa;
+  font-size: 12px;
+}
+
+.game-panel__body {
+  padding: 26px 32px 30px;
+}
+

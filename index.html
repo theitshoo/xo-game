@@ -9,7 +9,7 @@
       content="A clean, modern two-player Tic-Tac-Toe game. Take turns, make a line, and keep the score."
     />
     <title>XO Studio — Tic-Tac-Toe</title>
-
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -18,7 +18,7 @@
     <div class="ambient ambient--two" aria-hidden="true"></div>
 
     <div class="app-shell">
-        <header class="site-header">
+      <header class="site-header">
         <a class="brand" href="./" aria-label="XO Studio home">
           <span class="brand-mark" aria-hidden="true"><span>X</span><span>O</span></span>
           <span class="brand-name">xo<span>studio</span></span>
@@ -61,7 +61,20 @@
               <span class="game-mode-label">CLASSIC MODE <span aria-hidden="true">✳</span></span>
             </div>
 
-            <div class="board-wrap">
+            <div class="game-panel__body">
+              <div class="turn-banner" id="turn-banner" data-player="X">
+                <div class="turn-avatar" id="turn-avatar" aria-hidden="true">X</div>
+                <div class="turn-copy">
+                  <span class="turn-label" id="turn-label">PLAYER X</span>
+                  <strong class="turn-status" id="status-text">It's your turn</strong>
+                </div>
+                <div class="turn-next" id="turn-next" aria-label="Player O is next">
+                  <span>UP NEXT</span>
+                  <strong id="next-player">O</strong>
+                </div>
+              </div>
+
+              <div class="board-wrap">
                 <div class="board-heading">
                   <span>THE PLAYING BOARD</span>
                   <span class="board-hint">PICK A SQUARE TO PLAY</span>
@@ -78,3 +91,22 @@
                   <button class="cell" type="button" data-cell="8" aria-label="Row 3, column 3, empty"></button>
                 </div>
               </div>
+
+              <div class="game-actions">
+                <button class="button button--primary" id="new-round-button" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M16.3 8.1A6.5 6.5 0 0 0 4.8 5.6L3.5 7M3.5 7V3.8M3.5 7h3.2M3.7 11.9a6.5 6.5 0 0 0 11.5 2.5l1.3-1.4m0 0v3.2m0-3.2h-3.2" />
+                  </svg>
+                  <span id="new-round-label">New round</span>
+                </button>
+                <button class="button button--quiet" id="reset-scores-button" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M4.5 6h11M8 6V4.5h4V6m2.5 0-.6 9.2a1.2 1.2 0 0 1-1.2 1.1H7.3a1.2 1.2 0 0 1-1.2-1.1L5.5 6m2.8 3v4.5m3.4-4.5v4.5" />
+                  </svg>
+                  <span>Reset scores</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          

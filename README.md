@@ -7,3 +7,7 @@ Play locally in the browser, take turns as X and O, and keep track of wins and d
 
 **GitHub Pages:** https://hesham-salah-sa.github.io/xo-game/
 
+## Preview
+
+![XO Studio game screenshot](assets/screenshot.png)
+

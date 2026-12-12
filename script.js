@@ -145,3 +145,15 @@ function finishRound() {
   state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
   announce(`Player ${state.currentPlayer}'s turn.`);
 }
+
+function handleCellClick(event) {
+  const cell = event.currentTarget;
+  const cellIndex = Number(cell.dataset.cell);
+
+  if (!Number.isInteger(cellIndex) || cellIndex < 0 || cellIndex > 8) return;
+  if (!state.isPlaying || state.board[cellIndex] !== null) return;
+
+  state.board[cellIndex] = state.currentPlayer;
+  finishRound();
+  render();
+}

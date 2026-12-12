@@ -1,7 +1,6 @@
 # XO Studio - Tic-Tac-Toe
 
-A clean, responsive two-player Tic-Tac-Toe game built with **HTML, CSS, and vanilla JavaScript**.
-Play locally in the browser, take turns as X and O, and keep track of wins and draws across rounds.
+A simple Tic-Tac-Toe (XO) game built using HTML, CSS, and vanilla JavaScript. Developed using Git and GitHub best practices, including SSH authentication, structured branching, commit management, and version control, then deployed using GitHub Pages.
 
 ## Live demo
 

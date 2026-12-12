@@ -2,3 +2,8 @@
 
 A clean, responsive two-player Tic-Tac-Toe game built with **HTML, CSS, and vanilla JavaScript**.
 Play locally in the browser, take turns as X and O, and keep track of wins and draws across rounds.
+
+## Live demo
+
+**GitHub Pages:** https://hesham-salah-sa.github.io/xo-game/
+

@@ -52,3 +52,10 @@ function findWinningCombination() {
     return mark && mark === state.board[second] && mark === state.board[third];
   }) ?? null;
 }
+
+function announce(message) {
+  elements.announcer.textContent = '';
+  window.requestAnimationFrame(() => {
+    elements.announcer.textContent = message;
+  });
+}

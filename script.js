@@ -116,3 +116,8 @@ function renderScores() {
   elements.roundsPlayed.textContent = String(completedRounds);
 }
 
+function render() {
+  renderBoard();
+  renderStatus();
+  renderScores();
+}

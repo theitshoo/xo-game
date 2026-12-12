@@ -169,3 +169,17 @@ function startNewRound() {
   render();
   announce(`Round ${state.roundNumber} started. Player X goes first.`);
 }
+
+function resetScores() {
+  state.scores = { X: 0, O: 0, draws: 0 };
+  state.board = Array(9).fill(null);
+  state.currentPlayer = 'X';
+  state.winner = null;
+  state.winningCombination = null;
+  state.isDraw = false;
+  state.isPlaying = true;
+  state.roundNumber = 1;
+  render();
+  announce('Scores reset. A new game has started. Player X goes first.');
+}
+

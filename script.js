@@ -65,4 +65,22 @@ function renderBoard() {
     const row = Math.floor(index / 3) + 1;
     const column = (index % 3) + 1;
 
-    
+    cell.textContent = mark ?? '';
+    cell.classList.toggle('cell--x', mark === 'X');
+    cell.classList.toggle('cell--o', mark === 'O');
+    cell.classList.toggle('is-winning', state.winningCombination?.includes(index) ?? false);
+    cell.disabled = !state.isPlaying;
+    cell.setAttribute('aria-disabled', String(Boolean(mark) || !state.isPlaying));
+
+    const cellDescription = mark ? `, ${mark}` : ', empty';
+    const winningDescription = state.winningCombination?.includes(index) ? ', part of the winning line' : '';
+    cell.setAttribute('aria-label', `Row ${row}, column ${column}${cellDescription}${winningDescription}`);
+  });
+}
+
+function renderStatus() {
+  elements.turnBanner.dataset.player = state.currentPlayer;
+  delete elements.turnBanner.dataset.result;
+  elements.turnNext.hidden = !state.isPlaying;
+
+  

@@ -183,3 +183,26 @@ function resetScores() {
   announce('Scores reset. A new game has started. Player X goes first.');
 }
 
+function handleBoardKeydown(event) {
+  const arrowKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+  if (!arrowKeys.includes(event.key)) return;
+
+  const activeCell = event.target.closest('[data-cell]');
+  if (!activeCell) return;
+
+  event.preventDefault();
+  const currentIndex = Number(activeCell.dataset.cell);
+  const row = Math.floor(currentIndex / 3);
+  const column = currentIndex % 3;
+  let nextRow = row;
+  let nextColumn = column;
+
+  if (event.key === 'ArrowUp') nextRow = (row + 2) % 3;
+  if (event.key === 'ArrowDown') nextRow = (row + 1) % 3;
+  if (event.key === 'ArrowLeft') nextColumn = (column + 2) % 3;
+  if (event.key === 'ArrowRight') nextColumn = (column + 1) % 3;
+
+  const nextIndex = nextRow * 3 + nextColumn;
+  elements.cells[nextIndex].focus();
+}
+

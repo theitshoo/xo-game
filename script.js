@@ -83,7 +83,7 @@ function renderStatus() {
   delete elements.turnBanner.dataset.result;
   elements.turnNext.hidden = !state.isPlaying;
 
-  f (state.winner) {
+  if (state.winner) {
     elements.turnBanner.dataset.result = 'win';
     elements.turnAvatar.textContent = state.winner;
     elements.turnLabel.textContent = 'ROUND COMPLETE';
@@ -120,4 +120,28 @@ function render() {
   renderBoard();
   renderStatus();
   renderScores();
+}
+
+function finishRound() {
+  const winningCombination = findWinningCombination();
+
+  if (winningCombination) {
+    state.winner = state.currentPlayer;
+    state.winningCombination = winningCombination;
+    state.isPlaying = false;
+    state.scores[state.currentPlayer] += 1;
+    announce(`Player ${state.winner} wins the round.`);
+    return;
+  }
+
+  if (state.board.every((cell) => cell !== null)) {
+    state.isDraw = true;
+    state.isPlaying = false;
+    state.scores.draws += 1;
+    announce("The round ended in a draw.");
+    return;
+  }
+
+  state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
+  announce(`Player ${state.currentPlayer}'s turn.`);
 }

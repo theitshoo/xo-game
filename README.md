@@ -23,7 +23,6 @@ Play locally in the browser, take turns as X and O, and keep track of wins and d
 - Keyboard-friendly controls, visible focus states, and screen-reader announcements.
 - No frameworks, build tools, or dependencies.
 
-
 ## Project structure
 
 ```text
@@ -38,4 +37,3 @@ xo-game/
 ├── 03-xo-game.md
 └── GIT-COMMIT-PLAN.md
 ```
-

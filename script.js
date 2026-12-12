@@ -59,3 +59,89 @@ function announce(message) {
     elements.announcer.textContent = message;
   });
 }
+function renderBoard() {
+  elements.cells.forEach((cell, index) => {
+    const mark = state.board[index];
+    const row = Math.floor(index / 3) + 1;
+    const column = (index % 3) + 1;
+
+    cell.textContent = mark ?? '';
+    cell.classList.toggle('cell--x', mark === 'X');
+    cell.classList.toggle('cell--o', mark === 'O');
+    cell.classList.toggle('is-winning', state.winningCombination?.includes(index) ?? false);
+    cell.disabled = !state.isPlaying;
+    cell.setAttribute('aria-disabled', String(Boolean(mark) || !state.isPlaying));
+
+    const cellDescription = mark ? `, ${mark}` : ', empty';
+    const winningDescription = state.winningCombination?.includes(index) ? ', part of the winning line' : '';
+    cell.setAttribute('aria-label', `Row ${row}, column ${column}${cellDescription}${winningDescription}`);
+  });
+}
+
+function renderStatus() {
+  elements.turnBanner.dataset.player = state.currentPlayer;
+  delete elements.turnBanner.dataset.result;
+  elements.turnNext.hidden = !state.isPlaying;
+
+  if (state.winner) {
+    elements.turnBanner.dataset.result = 'win';
+    elements.turnAvatar.textContent = state.winner;
+    elements.turnLabel.textContent = 'ROUND COMPLETE';
+    elements.statusText.textContent = `Player ${state.winner} wins!`;
+    elements.newRoundLabel.textContent = 'Play again';
+  } else if (state.isDraw) {
+    elements.turnBanner.dataset.result = 'draw';
+    elements.turnAvatar.textContent = '＝';
+    elements.turnLabel.textContent = 'ROUND COMPLETE';
+    elements.statusText.textContent = "It's a draw!";
+    elements.newRoundLabel.textContent = 'Play again';
+  } else {
+    elements.turnAvatar.textContent = state.currentPlayer;
+    elements.turnLabel.textContent = `PLAYER ${state.currentPlayer}`;
+    elements.statusText.textContent = "It's your turn";
+    elements.newRoundLabel.textContent = 'New round';
+  }
+
+  const nextPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
+  elements.nextPlayer.textContent = nextPlayer;
+  elements.turnNext.setAttribute('aria-label', `Player ${nextPlayer} is next`);
+  elements.roundLabel.textContent = `ROUND ${String(state.roundNumber).padStart(2, '0')}`;
+}
+
+function renderScores() {
+  const completedRounds = state.scores.X + state.scores.O + state.scores.draws;
+  elements.scoreX.textContent = String(state.scores.X);
+  elements.scoreO.textContent = String(state.scores.O);
+  elements.scoreDraws.textContent = String(state.scores.draws);
+  elements.roundsPlayed.textContent = String(completedRounds);
+}
+
+function render() {
+  renderBoard();
+  renderStatus();
+  renderScores();
+}
+
+function finishRound() {
+  const winningCombination = findWinningCombination();
+
+  if (winningCombination) {
+    state.winner = state.currentPlayer;
+    state.winningCombination = winningCombination;
+    state.isPlaying = false;
+    state.scores[state.currentPlayer] += 1;
+    announce(`Player ${state.winner} wins the round.`);
+    return;
+  }
+
+  if (state.board.every((cell) => cell !== null)) {
+    state.isDraw = true;
+    state.isPlaying = false;
+    state.scores.draws += 1;
+    announce("The round ended in a draw.");
+    return;
+  }
+
+  state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
+  announce(`Player ${state.currentPlayer}'s turn.`);
+}

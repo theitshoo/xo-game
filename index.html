@@ -109,4 +109,66 @@
             </div>
           </article>
 
-          
+          <aside class="side-column" aria-label="Match information">
+            <section class="side-card scoreboard-card" aria-labelledby="scoreboard-title">
+              <div class="side-card__heading">
+                <div>
+                  <p class="eyebrow eyebrow--small">THE SCOREBOARD</p>
+                  <h2 id="scoreboard-title">Match stats</h2>
+                </div>
+                <span class="live-pill"><span aria-hidden="true"></span> LIVE</span>
+              </div>
+
+              <div class="score-grid">
+                <div class="score-tile score-tile--x">
+                  <div class="score-tile__top"><span class="score-symbol">X</span><span>PLAYER X</span></div>
+                  <strong class="score-value" id="score-x">0</strong>
+                  <span class="score-caption">WINS</span>
+                </div>
+                <div class="score-tile score-tile--o">
+                  <div class="score-tile__top"><span class="score-symbol">O</span><span>PLAYER O</span></div>
+                  <strong class="score-value" id="score-o">0</strong>
+                  <span class="score-caption">WINS</span>
+                </div>
+                <div class="score-tile score-tile--draw">
+                  <div class="score-tile__top"><span class="score-symbol">＝</span><span>DRAWS</span></div>
+                  <strong class="score-value" id="score-draws">0</strong>
+                  <span class="score-caption">TIED</span>
+                </div>
+              </div>
+
+              <div class="round-summary">
+                <span>Rounds completed</span>
+                <strong id="rounds-played">0</strong>
+              </div>
+            </section>
+
+            <section class="side-card how-to-card" aria-labelledby="how-to-title">
+              <div class="how-to-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z" />
+                  <path d="M9.7 9.2a2.4 2.4 0 1 1 4.1 1.7c-1 .9-1.8 1.2-1.8 2.7m0 2.2v.1" />
+                </svg>
+              </div>
+              <p class="eyebrow eyebrow--small">QUICK GUIDE</p>
+              <h2 id="how-to-title">How to play</h2>
+              <ol class="how-to-list">
+                <li><span>01</span><p>Players take turns placing <b>X</b> and <b>O</b>.</p></li>
+                <li><span>02</span><p>Be the first to line up three symbols.</p></li>
+                <li><span>03</span><p>Fill the board with no winner? It's a draw.</p></li>
+              </ol>
+              <div class="pro-tip"><span>PRO TIP</span> Keep an eye on the corners. Every move counts.</div>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>XO STUDIO <span class="footer-dot">·</span> A LITTLE FRIENDLY RIVALRY</span>
+        <span>BUILT FOR TWO <span class="footer-heart" aria-hidden="true">♥</span></span>
+      </footer>
+    </div>
+
+    <p class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>

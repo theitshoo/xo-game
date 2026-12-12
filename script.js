@@ -83,4 +83,36 @@ function renderStatus() {
   delete elements.turnBanner.dataset.result;
   elements.turnNext.hidden = !state.isPlaying;
 
-  
+  f (state.winner) {
+    elements.turnBanner.dataset.result = 'win';
+    elements.turnAvatar.textContent = state.winner;
+    elements.turnLabel.textContent = 'ROUND COMPLETE';
+    elements.statusText.textContent = `Player ${state.winner} wins!`;
+    elements.newRoundLabel.textContent = 'Play again';
+  } else if (state.isDraw) {
+    elements.turnBanner.dataset.result = 'draw';
+    elements.turnAvatar.textContent = '＝';
+    elements.turnLabel.textContent = 'ROUND COMPLETE';
+    elements.statusText.textContent = "It's a draw!";
+    elements.newRoundLabel.textContent = 'Play again';
+  } else {
+    elements.turnAvatar.textContent = state.currentPlayer;
+    elements.turnLabel.textContent = `PLAYER ${state.currentPlayer}`;
+    elements.statusText.textContent = "It's your turn";
+    elements.newRoundLabel.textContent = 'New round';
+  }
+
+  const nextPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
+  elements.nextPlayer.textContent = nextPlayer;
+  elements.turnNext.setAttribute('aria-label', `Player ${nextPlayer} is next`);
+  elements.roundLabel.textContent = `ROUND ${String(state.roundNumber).padStart(2, '0')}`;
+}
+
+function renderScores() {
+  const completedRounds = state.scores.X + state.scores.O + state.scores.draws;
+  elements.scoreX.textContent = String(state.scores.X);
+  elements.scoreO.textContent = String(state.scores.O);
+  elements.scoreDraws.textContent = String(state.scores.draws);
+  elements.roundsPlayed.textContent = String(completedRounds);
+}
+

@@ -157,3 +157,15 @@ function handleCellClick(event) {
   finishRound();
   render();
 }
+
+function startNewRound() {
+  state.board = Array(9).fill(null);
+  state.currentPlayer = 'X';
+  state.winner = null;
+  state.winningCombination = null;
+  state.isDraw = false;
+  state.isPlaying = true;
+  state.roundNumber += 1;
+  render();
+  announce(`Round ${state.roundNumber} started. Player X goes first.`);
+}

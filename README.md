@@ -4,7 +4,7 @@ A simple Tic-Tac-Toe (XO) game built using HTML, CSS, and vanilla JavaScript. De
 
 ## Live demo
 
-**GitHub Pages:** https://hesham-salah-sa.github.io/xo-game/
+**GitHub Pages:** https://hesham-salah-sa.github.io/XO-Game/
 
 ## Preview
 
